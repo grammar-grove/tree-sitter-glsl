@@ -155,6 +155,17 @@
 
 (extension_storage_class) @keyword.modifier
 
+(macro_modifier) @attribute
+
+(template_type_specifier
+  name: (type_identifier) @type.builtin)
+
+(spirv_qualifier
+  .
+  _ @keyword.modifier)
+
+"spirv_type" @type.builtin
+
 (qualifier
   .
   (identifier) @attribute)

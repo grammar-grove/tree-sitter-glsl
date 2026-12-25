@@ -41,6 +41,20 @@ export default grammar(C, {
 
   conflicts: ($, original) =>
     original.concat([
+      [$._macro_modifier, $._inner_macro_modifier],
+      [$.expression, $._template_argument],
+      [$.expression, $.macro_type_specifier],
+      [$.expression, $.template_type_specifier],
+      [$.type_descriptor, $._trailing_modifiers],
+      [$.parameter_list, $.parenthesized_expression],
+      [$._declaration_specifiers, $.type_descriptor],
+      [$._declaration_modifiers, $.type_descriptor],
+      [$._declaration_modifiers, $.compound_literal_expression],
+      [$.type_specifier, $.expression, $._argument_type_descriptor],
+      [$.type_specifier, $._argument_type_descriptor, $.array_type_specifier],
+      [$.type_specifier, $._argument_type_descriptor],
+      [$.type_qualifier, $._argument_qualifier],
+      [$.parameter_list, $.argument_list],
       [$.expression, $.array_type_specifier],
       // `float[2]` is a type or, followed by arguments, an array constructor
       [$.type_specifier, $.array_type_specifier],
@@ -67,9 +81,14 @@ export default grammar(C, {
       ),
     extension_behavior: (_) => choice("require", "enable", "warn", "disable"),
 
-    // Only C's qualifiers may follow the type, so that `float sample` or `int buffer` still name a variable
+    // Only C's qualifiers may follow the type, so that `float sample` or `int buffer` still name a variable. At most
+    // two macros (`COMPAT_PRECISION`) annotate each side, as in C.
     _declaration_specifiers: ($) =>
-      prec.right(seq(repeat($._declaration_modifiers), field("type", $.type_specifier), repeat($._trailing_modifiers))),
+      seq(
+        annotated($._declaration_modifiers, $._macro_modifier),
+        field("type", $.type_specifier),
+        annotated($._trailing_modifiers, $._inner_macro_modifier),
+      ),
     _trailing_modifiers: ($) =>
       choice(
         $.storage_class_specifier,
@@ -86,6 +105,7 @@ export default grammar(C, {
         ...QUALIFIERS,
         $.extension_storage_class,
         $.layout_specification,
+        $.spirv_qualifier,
         prec.right(seq("subroutine", optional(seq("(", optional($.identifier), repeat(seq(",", $.identifier)), ")")))),
       ),
 
@@ -105,7 +125,71 @@ export default grammar(C, {
         seq("precision", choice(...PRECISION), field("type", $.type_specifier), ";"),
       ),
 
-    type_specifier: ($, original) => choice(original, $.array_type_specifier),
+    type_specifier: ($, original) =>
+      choice(original, $.array_type_specifier, $.template_type_specifier, $.spirv_type_specifier),
+
+    // `coopmat<float, gl_ScopeSubgroup, 16, 16, gl_MatrixUseA>`, `vector<float, 8>`
+    template_type_specifier: ($) =>
+      prec.dynamic(
+        1,
+        seq(
+          field("name", $._type_identifier),
+          "<",
+          commaSep1(choice(alias($.primitive_type, $.type_identifier), $._template_argument)),
+          ">",
+        ),
+      ),
+    // No relational or logical operators, so that `>` closes the list
+    _template_argument: ($) =>
+      choice($.identifier, $.number_literal, $.parenthesized_expression, $.call_expression, $.field_expression),
+
+    // GL_EXT_spirv_intrinsics
+    spirv_type_specifier: ($) => seq("spirv_type", $.spirv_arguments),
+    spirv_qualifier: ($) =>
+      prec.right(
+        seq(
+          choice(
+            "spirv_instruction",
+            "spirv_execution_mode",
+            "spirv_execution_mode_id",
+            "spirv_decorate",
+            "spirv_decorate_id",
+            "spirv_decorate_string",
+            "spirv_storage_class",
+            "spirv_by_reference",
+            "spirv_literal",
+          ),
+          optional($.spirv_arguments),
+        ),
+      ),
+    spirv_arguments: ($) => seq("(", commaSep1(choice($.expression, $.spirv_parameter)), ")"),
+    spirv_parameter: ($) =>
+      seq(
+        field("name", $.identifier),
+        "=",
+        field("value", choice($.expression, seq("[", commaSep1($.expression), "]"))),
+      ),
+
+    // `while (bool more = next())`, `for (;bool x = f();)`
+    condition_declaration: ($) =>
+      seq($._declaration_specifiers, field("declarator", $.identifier), "=", field("value", $.expression)),
+    while_statement: ($) =>
+      seq(
+        "while",
+        field("condition", choice($.parenthesized_expression, $.condition_clause)),
+        field("body", $.statement),
+      ),
+    condition_clause: ($) => seq("(", $.condition_declaration, ")"),
+    _for_statement_body: ($) =>
+      seq(
+        choice(
+          field("initializer", $.declaration),
+          seq(field("initializer", optional(choice($.expression, $.comma_expression))), ";"),
+        ),
+        field("condition", optional(choice($.expression, $.comma_expression, $.condition_declaration))),
+        ";",
+        field("update", optional(choice($.expression, $.comma_expression))),
+      ),
     array_type_specifier: ($) =>
       prec.right(
         seq(
@@ -122,7 +206,10 @@ export default grammar(C, {
         prec(
           PREC.CALL,
           seq(
-            field("function", choice(alias($.primitive_type, $.identifier), $.array_type_specifier)),
+            field(
+              "function",
+              choice(alias($.primitive_type, $.identifier), $.array_type_specifier, $.template_type_specifier),
+            ),
             field("arguments", $.argument_list),
           ),
         ),
@@ -196,6 +283,19 @@ export default grammar(C, {
     qualifier: ($) => choice("shared", $.identifier, seq($.identifier, "=", $.expression)),
   },
 });
+
+/**
+ * Modifiers with at most two macro annotations among them.
+ *
+ * @param {any} modifier
+ *
+ * @param {any} macro
+ *
+ * @returns {SeqRule}
+ */
+function annotated(modifier, macro) {
+  return seq(repeat(modifier), optional(seq(macro, repeat(modifier), optional(seq(macro, repeat(modifier))))));
+}
 
 /**
  * The members of one of C's item lists, without the K&R definition.

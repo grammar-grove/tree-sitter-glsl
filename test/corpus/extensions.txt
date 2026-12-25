@@ -1,0 +1,145 @@
+================================================================================
+Annotation macros
+================================================================================
+
+uniform COMPAT_PRECISION float x;
+COMPAT_VARYING vec2 uv;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (macro_modifier)
+    (primitive_type)
+    (identifier))
+  (declaration
+    (macro_modifier)
+    (type_identifier)
+    (identifier)))
+
+================================================================================
+Cooperative matrix and long vector types
+================================================================================
+
+coopmat<float, gl_ScopeSubgroup, 16, 16, gl_MatrixUseA> m;
+vector<float, 8> v = vector<float, 8>(1.0);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (template_type_specifier
+      (type_identifier)
+      (type_identifier)
+      (identifier)
+      (number_literal)
+      (number_literal)
+      (identifier))
+    (identifier))
+  (declaration
+    (template_type_specifier
+      (type_identifier)
+      (type_identifier)
+      (number_literal))
+    (init_declarator
+      (identifier)
+      (call_expression
+        (template_type_specifier
+          (type_identifier)
+          (type_identifier)
+          (number_literal))
+        (argument_list
+          (number_literal))))))
+
+================================================================================
+SPIR-V intrinsics
+================================================================================
+
+spirv_instruction(extensions = ["SPV_X"], capabilities = [1, 2], id = 5) float f(float x);
+spirv_execution_mode(4446);
+layout(location = 0) out spirv_type(id = 24) x;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (spirv_qualifier
+      (spirv_arguments
+        (spirv_parameter
+          (identifier)
+          (string_literal
+            (string_content)))
+        (spirv_parameter
+          (identifier)
+          (number_literal)
+          (number_literal))
+        (spirv_parameter
+          (identifier)
+          (number_literal))))
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)
+          (identifier)))))
+  (declaration
+    (spirv_qualifier
+      (spirv_arguments
+        (number_literal))))
+  (declaration
+    (layout_specification
+      (layout_qualifiers
+        (qualifier
+          (identifier)
+          (number_literal))))
+    (spirv_type_specifier
+      (spirv_arguments
+        (spirv_parameter
+          (identifier)
+          (number_literal))))
+    (identifier)))
+
+================================================================================
+Declarations as loop conditions
+================================================================================
+
+void main() {
+  while (bool more = next()) {}
+  for (int i = 0; bool b = f(i); ++i) {}
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list))
+    (compound_statement
+      (while_statement
+        (condition_clause
+          (condition_declaration
+            (primitive_type)
+            (identifier)
+            (call_expression
+              (identifier)
+              (argument_list))))
+        (compound_statement))
+      (for_statement
+        (declaration
+          (primitive_type)
+          (init_declarator
+            (identifier)
+            (number_literal)))
+        (condition_declaration
+          (primitive_type)
+          (identifier)
+          (call_expression
+            (identifier)
+            (argument_list
+              (identifier))))
+        (update_expression
+          (identifier))
+        (compound_statement)))))

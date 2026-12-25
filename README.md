@@ -24,12 +24,14 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-- Macros are not expanded, so one standing where a qualifier goes (`uniform COMPAT_PRECISION float x;`) is an error.
-- The templated types of the cooperative matrix and long vector extensions (`coopmat<float, ...>`) and the
-  `spirv_instruction(...)` annotations are not parsed.
-- A declaration cannot be a loop condition (`while (bool more = next()) ...`).
+- Macros are not expanded. A bare annotation such as `COMPAT_PRECISION` is read as `macro_modifier`; three bare words
+  (`uniform PRECISION Light l;`) have several readings and the annotation is taken to come first. A macro that stands for
+  a statement without `;`, or conditionals that cut through a construct, leave errors.
+- A `<...>` type argument is a name, a number, a call, a member or a parenthesized expression, so an operator needs
+  parentheses (`coopmat<float, scope, (N + 1), N, use>`), as anything else would take the closing `>`.
 - As the grammar extends C, it also accepts C that GLSL rejects, such as pointers and casts.
-- As in tree-sitter-c, many unclosed `/*` in one file parse in quadratic time.
+- Many unclosed `/*` in one file parse in quadratic time, as in tree-sitter-c: the lexer reads to the end of the file for
+  each.
 
 ## Develop
 

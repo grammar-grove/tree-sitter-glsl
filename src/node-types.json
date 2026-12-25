@@ -336,7 +336,15 @@
         "named": true
       },
       {
+        "type": "spirv_type_specifier",
+        "named": true
+      },
+      {
         "type": "struct_specifier",
+        "named": true
+      },
+      {
+        "type": "template_type_specifier",
         "named": true
       },
       {
@@ -529,6 +537,10 @@
         },
         {
           "type": "system_lib_string",
+          "named": true
+        },
+        {
+          "type": "type_descriptor",
           "named": true
         }
       ]
@@ -1012,6 +1024,10 @@
           {
             "type": "expression",
             "named": true
+          },
+          {
+            "type": "template_type_specifier",
+            "named": true
           }
         ]
       }
@@ -1327,6 +1343,103 @@
     }
   },
   {
+    "type": "condition_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "condition_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "condition_declaration",
+    "named": true,
+    "fields": {
+      "declarator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_specifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "attribute_declaration",
+          "named": true
+        },
+        {
+          "type": "attribute_specifier",
+          "named": true
+        },
+        {
+          "type": "extension_storage_class",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "layout_specification",
+          "named": true
+        },
+        {
+          "type": "macro_modifier",
+          "named": true
+        },
+        {
+          "type": "ms_declspec_modifier",
+          "named": true
+        },
+        {
+          "type": "spirv_qualifier",
+          "named": true
+        },
+        {
+          "type": "storage_class_specifier",
+          "named": true
+        },
+        {
+          "type": "type_qualifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "conditional_expression",
     "named": true,
     "fields": {
@@ -1337,6 +1450,10 @@
           {
             "type": "expression",
             "named": true
+          },
+          {
+            "type": "preproc_defined",
+            "named": true
           }
         ]
       },
@@ -1346,6 +1463,10 @@
         "types": [
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "preproc_defined",
             "named": true
           }
         ]
@@ -1360,6 +1481,10 @@
           },
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "preproc_defined",
             "named": true
           }
         ]
@@ -1401,6 +1526,10 @@
           },
           {
             "type": "init_declarator",
+            "named": true
+          },
+          {
+            "type": "macro_modifier",
             "named": true
           },
           {
@@ -1461,7 +1590,15 @@
           "named": true
         },
         {
+          "type": "macro_modifier",
+          "named": true
+        },
+        {
           "type": "ms_declspec_modifier",
+          "named": true
+        },
+        {
+          "type": "spirv_qualifier",
           "named": true
         },
         {
@@ -1640,9 +1777,13 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "attribute_declaration",
+          "named": true
+        },
         {
           "type": "attribute_specifier",
           "named": true
@@ -1674,6 +1815,20 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "attribute_declaration",
+          "named": true
+        },
+        {
+          "type": "attribute_specifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1801,7 +1956,15 @@
           "named": true
         },
         {
+          "type": "macro_modifier",
+          "named": true
+        },
+        {
           "type": "ms_declspec_modifier",
+          "named": true
+        },
+        {
+          "type": "spirv_qualifier",
           "named": true
         },
         {
@@ -1928,6 +2091,10 @@
             "named": true
           },
           {
+            "type": "condition_declaration",
+            "named": true
+          },
+          {
             "type": "expression",
             "named": true
           }
@@ -2019,6 +2186,10 @@
         {
           "type": "identifier",
           "named": true
+        },
+        {
+          "type": "macro_modifier",
+          "named": true
         }
       ]
     }
@@ -2083,11 +2254,19 @@
           "named": true
         },
         {
+          "type": "macro_modifier",
+          "named": true
+        },
+        {
           "type": "ms_call_modifier",
           "named": true
         },
         {
           "type": "ms_declspec_modifier",
+          "named": true
+        },
+        {
+          "type": "spirv_qualifier",
           "named": true
         },
         {
@@ -2517,7 +2696,7 @@
     },
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "declaration",
@@ -2776,7 +2955,15 @@
           "named": true
         },
         {
+          "type": "macro_modifier",
+          "named": true
+        },
+        {
           "type": "ms_declspec_modifier",
+          "named": true
+        },
+        {
+          "type": "spirv_qualifier",
           "named": true
         },
         {
@@ -2896,6 +3083,10 @@
       "types": [
         {
           "type": "attribute_declaration",
+          "named": true
+        },
+        {
+          "type": "macro_modifier",
           "named": true
         },
         {
@@ -3061,6 +3252,10 @@
           },
           {
             "type": "char_literal",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
             "named": true
           },
           {
@@ -3468,6 +3663,10 @@
           },
           {
             "type": "char_literal",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
             "named": true
           },
           {
@@ -3899,6 +4098,93 @@
     }
   },
   {
+    "type": "spirv_arguments",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "spirv_parameter",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "spirv_parameter",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "[",
+            "named": false
+          },
+          {
+            "type": "]",
+            "named": false
+          },
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "spirv_qualifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "spirv_arguments",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "spirv_type_specifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "spirv_arguments",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "storage_class_specifier",
     "named": true,
     "fields": {}
@@ -3951,6 +4237,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "attribute_declaration",
+          "named": true
+        },
         {
           "type": "attribute_specifier",
           "named": true
@@ -4038,7 +4328,7 @@
         "required": true,
         "types": [
           {
-            "type": "compound_statement",
+            "type": "statement",
             "named": true
           }
         ]
@@ -4053,6 +4343,52 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "template_type_specifier",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "field_expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "type_identifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -4257,6 +4593,10 @@
       "required": false,
       "types": [
         {
+          "type": "macro_modifier",
+          "named": true
+        },
+        {
           "type": "type_qualifier",
           "named": true
         }
@@ -4369,6 +4709,10 @@
       "required": false,
       "types": [
         {
+          "type": "attribute_declaration",
+          "named": true
+        },
+        {
           "type": "attribute_specifier",
           "named": true
         },
@@ -4458,6 +4802,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "condition_clause",
+            "named": true
+          },
           {
             "type": "parenthesized_expression",
             "named": true
@@ -4751,6 +5099,18 @@
     "named": false
   },
   {
+    "type": "_Null_unspecified",
+    "named": false
+  },
+  {
+    "type": "_Nullable",
+    "named": false
+  },
+  {
+    "type": "_Nullable_result",
+    "named": false
+  },
+  {
     "type": "_Pragma",
     "named": false
   },
@@ -4796,6 +5156,14 @@
   },
   {
     "type": "__complex__",
+    "named": false
+  },
+  {
+    "type": "__const",
+    "named": false
+  },
+  {
+    "type": "__const__",
     "named": false
   },
   {
@@ -4880,6 +5248,10 @@
   },
   {
     "type": "__vectorcall",
+    "named": false
+  },
+  {
+    "type": "__volatile",
     "named": false
   },
   {
@@ -5080,6 +5452,10 @@
     "named": false
   },
   {
+    "type": "macro_modifier",
+    "named": true
+  },
+  {
     "type": "mediump",
     "named": false
   },
@@ -5233,6 +5609,46 @@
   },
   {
     "type": "smooth",
+    "named": false
+  },
+  {
+    "type": "spirv_by_reference",
+    "named": false
+  },
+  {
+    "type": "spirv_decorate",
+    "named": false
+  },
+  {
+    "type": "spirv_decorate_id",
+    "named": false
+  },
+  {
+    "type": "spirv_decorate_string",
+    "named": false
+  },
+  {
+    "type": "spirv_execution_mode",
+    "named": false
+  },
+  {
+    "type": "spirv_execution_mode_id",
+    "named": false
+  },
+  {
+    "type": "spirv_instruction",
+    "named": false
+  },
+  {
+    "type": "spirv_literal",
+    "named": false
+  },
+  {
+    "type": "spirv_storage_class",
+    "named": false
+  },
+  {
+    "type": "spirv_type",
     "named": false
   },
   {
