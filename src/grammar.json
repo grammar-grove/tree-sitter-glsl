@@ -10746,22 +10746,6 @@
                   "type": "SYMBOL",
                   "name": "_argument_qualifier"
                 }
-              },
-              {
-                "type": "FIELD",
-                "name": "declarator",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_abstract_declarator"
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                }
               }
             ]
           },
@@ -10788,48 +10772,6 @@
                 "content": {
                   "type": "SYMBOL",
                   "name": "_argument_qualifier"
-                }
-              },
-              {
-                "type": "FIELD",
-                "name": "declarator",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_abstract_declarator"
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "type",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_type_identifier"
-                }
-              },
-              {
-                "type": "FIELD",
-                "name": "declarator",
-                "content": {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_argument_pointer_declarator"
-                  },
-                  "named": true,
-                  "value": "abstract_pointer_declarator"
                 }
               }
             ]
@@ -12904,10 +12846,6 @@
       "preproc_else_in_enumerator_list_no_comma"
     ],
     [
-      "_macro_modifier",
-      "_inner_macro_modifier"
-    ],
-    [
       "expression",
       "_template_argument"
     ],
@@ -12918,48 +12856,6 @@
     [
       "expression",
       "template_type_specifier"
-    ],
-    [
-      "type_descriptor",
-      "_trailing_modifiers"
-    ],
-    [
-      "parameter_list",
-      "parenthesized_expression"
-    ],
-    [
-      "_declaration_specifiers",
-      "type_descriptor"
-    ],
-    [
-      "_declaration_modifiers",
-      "type_descriptor"
-    ],
-    [
-      "_declaration_modifiers",
-      "compound_literal_expression"
-    ],
-    [
-      "type_specifier",
-      "expression",
-      "_argument_type_descriptor"
-    ],
-    [
-      "type_specifier",
-      "_argument_type_descriptor",
-      "array_type_specifier"
-    ],
-    [
-      "type_specifier",
-      "_argument_type_descriptor"
-    ],
-    [
-      "type_qualifier",
-      "_argument_qualifier"
-    ],
-    [
-      "parameter_list",
-      "argument_list"
     ],
     [
       "expression",

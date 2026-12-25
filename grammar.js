@@ -41,20 +41,9 @@ export default grammar(C, {
 
   conflicts: ($, original) =>
     original.concat([
-      [$._macro_modifier, $._inner_macro_modifier],
       [$.expression, $._template_argument],
       [$.expression, $.macro_type_specifier],
       [$.expression, $.template_type_specifier],
-      [$.type_descriptor, $._trailing_modifiers],
-      [$.parameter_list, $.parenthesized_expression],
-      [$._declaration_specifiers, $.type_descriptor],
-      [$._declaration_modifiers, $.type_descriptor],
-      [$._declaration_modifiers, $.compound_literal_expression],
-      [$.type_specifier, $.expression, $._argument_type_descriptor],
-      [$.type_specifier, $._argument_type_descriptor, $.array_type_specifier],
-      [$.type_specifier, $._argument_type_descriptor],
-      [$.type_qualifier, $._argument_qualifier],
-      [$.parameter_list, $.argument_list],
       [$.expression, $.array_type_specifier],
       // `float[2]` is a type or, followed by arguments, an array constructor
       [$.type_specifier, $.array_type_specifier],
@@ -197,6 +186,25 @@ export default grammar(C, {
           repeat1(seq("[", optional(field("size", $.expression)), "]")),
         ),
       ),
+
+    // C's, without declarators: GLSL has no pointers, and `float[2]` before arguments is an array constructor
+    _argument_type_descriptor: ($) => {
+      const qualifiers = repeat($._argument_qualifier);
+      return prec.dynamic(
+        -20,
+        choice(
+          seq(
+            qualifiers,
+            field(
+              "type",
+              choice($.struct_specifier, $.union_specifier, $.enum_specifier, $.sized_type_specifier, $.primitive_type),
+            ),
+            qualifiers,
+          ),
+          seq(repeat1($._argument_qualifier), field("type", $._type_identifier), qualifiers),
+        ),
+      );
+    },
 
     // `float(1)` and `float[2](a, b)`; `vec3(a)` and `vec3[2](a, b)` are already calls in C
     call_expression: ($, original) => choice(original, $._constructor),
