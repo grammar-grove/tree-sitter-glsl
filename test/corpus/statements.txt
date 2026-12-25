@@ -1,0 +1,114 @@
+================================================================================
+discard
+================================================================================
+
+void main() {
+  if (alpha < 0.1) discard;
+  for (int i = 0; i < 2; ++i) discard;
+  switch (mode) {
+    case 1: discard;
+    default: break;
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list))
+    (compound_statement
+      (if_statement
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (number_literal)))
+        (discard_statement))
+      (for_statement
+        (declaration
+          (primitive_type)
+          (init_declarator
+            (identifier)
+            (number_literal)))
+        (binary_expression
+          (identifier)
+          (number_literal))
+        (update_expression
+          (identifier))
+        (discard_statement))
+      (switch_statement
+        (parenthesized_expression
+          (identifier))
+        (compound_statement
+          (case_statement
+            (number_literal)
+            (discard_statement))
+          (case_statement
+            (break_statement)))))))
+
+================================================================================
+version and extension directives
+================================================================================
+
+#version 460 core
+#extension GL_EXT_ray_query : require
+#extension GL_EXT_scalar_block_layout: enable // trailing comment
+# extension all : warn
+#extension GL_EXT_control_flow_attributes : disable
+#pragma optimize(off)
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (preproc_call
+    (preproc_directive)
+    (preproc_arg))
+  (preproc_extension
+    (preproc_directive)
+    (identifier)
+    (extension_behavior))
+  (preproc_extension
+    (preproc_directive)
+    (identifier)
+    (extension_behavior))
+  (comment)
+  (preproc_extension
+    (preproc_directive)
+    (identifier)
+    (extension_behavior))
+  (preproc_extension
+    (preproc_directive)
+    (identifier)
+    (extension_behavior))
+  (preproc_call
+    (preproc_directive)
+    (preproc_arg)))
+
+================================================================================
+conditional compilation keeps GLSL declarations
+================================================================================
+
+#ifdef GL_ES
+precision mediump float;
+#else
+layout(location = 0) out vec4 color;
+#endif
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (preproc_ifdef
+    (identifier)
+    (declaration
+      (primitive_type))
+    (preproc_else
+      (declaration
+        (layout_specification
+          (layout_qualifiers
+            (qualifier
+              (identifier)
+              (number_literal))))
+        (type_identifier)
+        (identifier)))))

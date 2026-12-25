@@ -1,0 +1,290 @@
+================================================================================
+precision statements
+================================================================================
+
+precision highp float;
+precision mediump sampler3D;
+void f() {
+  precision lowp int;
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type))
+  (declaration
+    (type_identifier))
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list))
+    (compound_statement
+      (declaration
+        (primitive_type)))))
+
+================================================================================
+layout qualifiers without a declarator
+================================================================================
+
+layout(local_size_x = 32, local_size_y = 4) in;
+layout(std430) buffer;
+layout(row_major, shared) uniform;
+layout(triangle_strip, max_vertices = 3) out;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (layout_specification
+      (layout_qualifiers
+        (qualifier
+          (identifier)
+          (number_literal))
+        (qualifier
+          (identifier)
+          (number_literal)))))
+  (declaration
+    (layout_specification
+      (layout_qualifiers
+        (qualifier
+          (identifier)))))
+  (declaration
+    (layout_specification
+      (layout_qualifiers
+        (qualifier
+          (identifier))
+        (qualifier))))
+  (declaration
+    (layout_specification
+      (layout_qualifiers
+        (qualifier
+          (identifier))
+        (qualifier
+          (identifier)
+          (number_literal))))))
+
+================================================================================
+requalification and block forward declaration
+================================================================================
+
+invariant gl_Position;
+precise bent, total;
+layout(buffer_reference) buffer Link;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (identifier))
+  (declaration
+    (identifier)
+    (identifier))
+  (declaration
+    (layout_specification
+      (layout_qualifiers
+        (qualifier
+          (identifier))))
+    (identifier)))
+
+================================================================================
+interface blocks
+================================================================================
+
+layout(std140, binding = 3) uniform Camera {
+  highp mat4 view;
+} camera;
+restrict readonly buffer Particles { vec4 seeds[]; };
+out Surface { flat int layer; } surfaces[4];
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (layout_specification
+      (layout_qualifiers
+        (qualifier
+          (identifier))
+        (qualifier
+          (identifier)
+          (number_literal))))
+    (identifier)
+    (field_declaration_list
+      (field_declaration
+        (type_identifier)
+        (field_identifier)))
+    (identifier))
+  (declaration
+    (type_qualifier)
+    (identifier)
+    (field_declaration_list
+      (field_declaration
+        (type_identifier)
+        (array_declarator
+          (field_identifier)))))
+  (declaration
+    (identifier)
+    (field_declaration_list
+      (field_declaration
+        (primitive_type)
+        (field_identifier)))
+    (array_declarator
+      (identifier)
+      (number_literal))))
+
+================================================================================
+qualifiers in any order around const
+================================================================================
+
+const highp float gain = 2.0;
+mediump const float bias = 0.5;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (type_qualifier)
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (number_literal)))
+  (declaration
+    (type_qualifier)
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (number_literal))))
+
+================================================================================
+qualified functions and parameters
+================================================================================
+
+highp vec3 tint(const in lowp float amount, out mediump vec2 rest) {
+  return vec3(amount);
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (type_identifier)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (type_qualifier)
+          (primitive_type)
+          (identifier))
+        (parameter_declaration
+          (type_identifier)
+          (identifier))))
+    (compound_statement
+      (return_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (identifier)))))))
+
+================================================================================
+subroutines
+================================================================================
+
+subroutine vec4 Shade(vec4 base);
+subroutine uniform Shade shade;
+subroutine(Shade, Glow) vec4 dim(vec4 base) {
+  return base;
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (type_identifier)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (type_identifier)
+          (identifier)))))
+  (declaration
+    (type_identifier)
+    (identifier))
+  (function_definition
+    (identifier)
+    (identifier)
+    (type_identifier)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (type_identifier)
+          (identifier))))
+    (compound_statement
+      (return_statement
+        (identifier)))))
+
+================================================================================
+names that are qualifiers only before a type
+================================================================================
+
+void f() {
+  float sample = 1.0;
+  int patch = 2;
+  int buffer = patch;
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list))
+    (compound_statement
+      (declaration
+        (primitive_type)
+        (init_declarator
+          (identifier)
+          (number_literal)))
+      (declaration
+        (primitive_type)
+        (init_declarator
+          (identifier)
+          (number_literal)))
+      (declaration
+        (primitive_type)
+        (init_declarator
+          (identifier)
+          (identifier))))))
+
+================================================================================
+extension storage classes
+================================================================================
+
+layout(location = 0) rayPayloadEXT vec3 radiance;
+taskPayloadSharedEXT Meshlet meshlet;
+perprimitiveEXT out vec3 normals[];
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (layout_specification
+      (layout_qualifiers
+        (qualifier
+          (identifier)
+          (number_literal))))
+    (extension_storage_class)
+    (type_identifier)
+    (identifier))
+  (declaration
+    (extension_storage_class)
+    (type_identifier)
+    (identifier))
+  (declaration
+    (extension_storage_class)
+    (type_identifier)
+    (array_declarator
+      (identifier))))

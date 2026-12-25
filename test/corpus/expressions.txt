@@ -1,0 +1,190 @@
+================================================================================
+array types and constructors
+================================================================================
+
+float[3] ramp = float[3](0.0, 0.5, 1.0);
+float[] steps = float[](1.0, 2.0);
+vec2 corners[2] = vec2[](vec2(0), vec2(1));
+struct Kernel { vec3[5] taps; };
+float[2] pair(float[2] swapped) {
+  return float[2](swapped[1], swapped[0]);
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (array_type_specifier
+      (primitive_type)
+      (number_literal))
+    (init_declarator
+      (identifier)
+      (call_expression
+        (array_type_specifier
+          (primitive_type)
+          (number_literal))
+        (argument_list
+          (number_literal)
+          (number_literal)
+          (number_literal)))))
+  (declaration
+    (array_type_specifier
+      (primitive_type))
+    (init_declarator
+      (identifier)
+      (call_expression
+        (array_type_specifier
+          (primitive_type))
+        (argument_list
+          (number_literal)
+          (number_literal)))))
+  (declaration
+    (type_identifier)
+    (init_declarator
+      (array_declarator
+        (identifier)
+        (number_literal))
+      (call_expression
+        (array_type_specifier
+          (type_identifier))
+        (argument_list
+          (call_expression
+            (identifier)
+            (argument_list
+              (number_literal)))
+          (call_expression
+            (identifier)
+            (argument_list
+              (number_literal)))))))
+  (struct_specifier
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (array_type_specifier
+          (type_identifier)
+          (number_literal))
+        (field_identifier))))
+  (function_definition
+    (array_type_specifier
+      (primitive_type)
+      (number_literal))
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (array_type_specifier
+            (primitive_type)
+            (number_literal))
+          (identifier))))
+    (compound_statement
+      (return_statement
+        (call_expression
+          (array_type_specifier
+            (primitive_type)
+            (number_literal))
+          (argument_list
+            (subscript_expression
+              (identifier)
+              (number_literal))
+            (subscript_expression
+              (identifier)
+              (number_literal))))))))
+
+================================================================================
+constructor calls inside parentheses
+================================================================================
+
+float a = (float(count) - 1.0);
+float b = a * (int(a)) - (float (a)) - a;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (parenthesized_expression
+        (binary_expression
+          (call_expression
+            (identifier)
+            (argument_list
+              (identifier)))
+          (number_literal)))))
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (parenthesized_expression
+              (call_expression
+                (identifier)
+                (argument_list
+                  (identifier)))))
+          (parenthesized_expression
+            (call_expression
+              (identifier)
+              (argument_list
+                (identifier)))))
+        (identifier)))))
+
+================================================================================
+logical exclusive or
+================================================================================
+
+bool q = a || b ^^ c && d;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (binary_expression
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+method calls and suffixed literals
+================================================================================
+
+int n = ramp.length();
+uint mask = 0xFFu;
+float tiny = 1.5e-3f;
+double wide = 4.0lf;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (call_expression
+        (field_expression
+          (identifier)
+          (field_identifier))
+        (argument_list))))
+  (declaration
+    (type_identifier)
+    (init_declarator
+      (identifier)
+      (number_literal)))
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (number_literal)))
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (number_literal))))
