@@ -1,5 +1,5 @@
 // Vendored from https://github.com/grammar-grove/tree-sitter-c (grammar.js) ~keep
-// at c998d16c387b3482e9c471be3b41514ce48c6edc by grammar-grove's grammars:sync. Do not edit: change grammar.js. ~keep
+// at 03ad72b13d531ac7c9c9bea9ef2afc99d571608e by grammar-grove's grammars:sync. Do not edit: change grammar.js. ~keep
 // Copyright (c) 2014 Max Brunsfeld ~keep
 // Copyright (c) 2026 Grammar Grove contributors ~keep
 // MIT license, see ../LICENSE. ~keep
@@ -875,7 +875,15 @@ const cGrammar = grammar({
       seq($._declaration_specifiers, optional($._field_declaration_declarator), optional($.attribute_specifier), ";"),
     _field_declaration_declarator: ($) =>
       commaSep1(
-        seq(field("declarator", $._field_declarator), repeat($._trailing_macro_modifier), optional($.bitfield_clause)),
+        choice(
+          seq(
+            field("declarator", $._field_declarator),
+            repeat($._trailing_macro_modifier),
+            optional($.bitfield_clause),
+          ),
+          // an unnamed bit-field: `int : 3;`
+          $.bitfield_clause,
+        ),
       ),
 
     bitfield_clause: ($) => seq(":", $.expression),
